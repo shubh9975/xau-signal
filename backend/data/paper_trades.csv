@@ -1,0 +1,3 @@
+id,mode,side,opened_utc,closed_utc,entry,sl,tp1,tp2,risk_usd,rr_tp1,outcome,exit,r,mae_usd,confidence_raw,trigger_kind,zone_tf,zone_touches,rules
+intraday:1795435200,intraday,SELL,2026-11-23 12:15,2026-11-23 13:15,3616.33,3626.33,3591.22,3540.5,10.0,2.51,SL,3626.33,-1.0,10.0,58.2,FULL_CANDLE,M30,3,
+scalp:1795761600,scalp,BUY,2026-11-27 06:46,2026-11-27 14:05,3649.51,3639.51,3678.31,3718.89,10.0,2.88,TP1,3639.51,2.88,10.0,80.0,REJECTION_CLOSE,M30,3,htf_pin

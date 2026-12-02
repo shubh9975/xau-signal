@@ -1,0 +1,17 @@
+# patterns are relative to backend/ ("data" is backend/data only, not the app/data package)
+.env
+.env.*
+.venv
+venv
+data
+zone_truth_bars
+tests
+__pycache__
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.DS_Store
+**/.DS_Store
+*.log
+*.zip
+backtest/report*.json

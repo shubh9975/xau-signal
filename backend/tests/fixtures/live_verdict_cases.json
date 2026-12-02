@@ -1,0 +1,11 @@
+[
+  {"name": "waiting", "signal": {"state": "WAITING", "side": null, "ladder": []}, "verdict": "WAITING", "reason": "waiting for a rejection"},
+  {"name": "sl hit", "signal": {"state": "SL_HIT", "side": "BUY", "terminal": true, "hit": "SL", "ladder": []}, "verdict": "ENDED", "reason": "SL hit"},
+  {"name": "disagree", "signal": {"state": "CONFIRMED", "side": "BUY", "ladder": [{"tf": "M5", "side": "SELL"}, {"tf": "M15", "side": "BUY"}]}, "verdict": "DISAGREE", "reason": "timeframes disagree"},
+  {"name": "pattern conflict beats extra", "signal": {"state": "CONFIRMED", "side": "BUY", "ladder": [], "pattern_conflict": "pattern conflict: Double Top H1 confirmed", "extra": true, "rr_warning": "x", "tradeable": false, "counts": false}, "verdict": "NO_TRADE", "reason": "pattern conflict"},
+  {"name": "extra", "signal": {"state": "CONFIRMED", "side": "BUY", "ladder": [], "extra": true, "rr_warning": "RR 1.2:1", "tradeable": false, "counts": false}, "verdict": "EXTRA", "reason": "EXTRA"},
+  {"name": "risk rules", "signal": {"state": "CONFIRMED", "side": "BUY", "ladder": [], "tradeable": false, "counts": false, "blocked": "Stop too wide"}, "verdict": "NO_TRADE", "reason": "risk rules"},
+  {"name": "stale", "signal": {"state": "CONFIRMED", "side": "BUY", "ladder": [], "tradeable": true, "counts": false, "gate": "stale: 2 h"}, "verdict": "NO_TRADE", "reason": "stale confirmation"},
+  {"name": "daily cap", "signal": {"state": "CONFIRMED", "side": "BUY", "ladder": [], "tradeable": true, "counts": false}, "verdict": "NO_TRADE", "reason": "1 trade/day used"},
+  {"name": "active", "signal": {"state": "CONFIRMED", "side": "BUY", "ladder": [{"tf": "M5", "side": "BUY"}], "tradeable": true, "counts": true}, "verdict": "ACTIVE", "reason": "active"}
+]

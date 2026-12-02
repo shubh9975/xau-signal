@@ -1,0 +1,98 @@
+# Render Blueprint: scalable layout (1 worker + N API instances + Key Value).
+# Dashboard → Blueprints → New Blueprint Instance → pick this repo.
+# Secrets are `sync: false`: Render asks for them on first deploy; they are never stored in git.
+#
+# Simpler starter layout (one instance, no Key Value): delete `xau-worker` and `xau-cache`,
+# set ROLE=all on `xau-api`, remove REDIS_URL, and keep numInstances: 1.
+
+envVarGroups:
+  - name: xau-shared
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SYMBOL
+        value: XAU/USD
+      - key: FEEDS                     # Pro plan: '["twelvedata_ws","twelvedata_poll"]'
+        value: '["twelvedata_poll"]'
+      - key: TWELVEDATA_PLAN           # grow (polls every 6 s + true-OHLC bar sync) | pro
+        value: grow
+      - key: ALLOW_MOCK_FALLBACK
+        value: "false"
+      - key: MOCK_IGNORE_MARKET_HOURS
+        value: "false"
+      - key: NEWS_PROVIDER
+        value: fmp
+      - key: HISTORY_BARS
+        value: "500"
+
+services:
+  - type: keyvalue
+    name: xau-cache
+    region: singapore
+    plan: starter
+    maxmemoryPolicy: allkeys-lru     # snapshots/alerts are re-derivable: safe to evict
+    ipAllowList: []                  # internal network only: no public access
+
+  # Exactly ONE worker: holds the broker stream and runs the engine.
+  - type: worker
+    name: xau-worker
+    region: singapore
+    plan: starter
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: python -m app.worker_main
+    numInstances: 1
+    envVars:
+      - fromGroup: xau-shared
+      - key: ROLE
+        value: worker
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: xau-cache, property: connectionString }
+      - key: TWELVEDATA_API_KEY
+        sync: false
+      - key: FMP_API_KEY
+        sync: false
+      - key: CALIBRATION_PATH
+        value: ""
+
+  # Stateless API + WebSocket fan-out. Scale this freely.
+  - type: web
+    name: xau-api
+    region: singapore
+    plan: standard
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /healthz
+    numInstances: 2
+    envVars:
+      - fromGroup: xau-shared
+      - key: ROLE
+        value: api
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: xau-cache, property: connectionString }
+      - key: CORS_ORIGINS
+        value: '["https://app.yourdomain.com"]'
+      - key: CLIENT_IP_HEADER          # set by Render's Cloudflare edge; X-Forwarded-For is spoofable on Render
+        value: true-client-ip
+      - key: RATE_LIMIT_PER_MIN
+        value: "120"
+      - key: WS_MAX_PER_IP
+        value: "5"
+      - key: WS_MAX_TOTAL
+        value: "5000"
+      - key: AUTH_MODE
+        value: none          # switch to jwt when login launches (see docs/DEPLOYMENT.md §5)
+      - key: JWT_JWKS_URL
+        sync: false
+      - key: JWT_ISSUER
+        sync: false
+      - key: JWT_AUDIENCE
+        sync: false
+      - key: PLAN_CLAIM
+        sync: false
+      - key: REQUIRED_PLANS
+        sync: false

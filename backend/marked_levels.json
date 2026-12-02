@@ -1,0 +1,10 @@
+[
+  {"tf": "W1", "price": 3501.50, "label": "Weekly 3,501.50 (your level, Mar–Jul 2025 base)"},
+  {"tf": "W1", "price": 3254.34, "label": "Weekly 3,254.34 (your level, Mar–Jul 2025 base)"},
+  {"tf": "W1", "price": 3402.588, "label": "Weekly 3,402.588 (your TradingView line)"},
+  {"tf": "W1", "price": 3201.507, "label": "Weekly 3,201.507 (your TradingView line)"},
+  {"tf": "H1", "price": 3532.107, "label": "1h 3,532.107 (your TradingView line)"},
+  {"tf": "H1", "price": 3514.796, "label": "1h 3,514.796 (your TradingView line)"},
+  {"tf": "H1", "price": 3695.203, "label": "1h 3,695.203 (your TradingView line)"},
+  {"tf": "H1", "price": 3672.568, "label": "1h 3,672.568 (your TradingView line)"}
+]

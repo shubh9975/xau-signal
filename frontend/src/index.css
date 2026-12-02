@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #0b0e14;
+  --color-ink-900: #10141c;
+  --color-ink-850: #141924;
+  --color-ink-800: #1a202c;
+  --color-line: #1e2430;
+  --color-line-strong: #2a3140;
+  --color-txt: #d1d4dc;
+  --color-sub: #8b93a7;
+  --color-dim: #5d6578;
+  --color-bull: #26a69a;
+  --color-bear: #ef5350;
+  --color-gold: #e8b84a;
+  --color-label: #f5d90a;
+  --color-info: #4c8dff;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  color: var(--color-txt);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+::selection { background: rgba(232, 184, 74, 0.3); }
+*:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; border-radius: 4px; }
+
+@keyframes flash-up { from { color: var(--color-bull); } to { color: inherit; } }
+@keyframes flash-down { from { color: var(--color-bear); } to { color: inherit; } }
+.flash-up { animation: flash-up 0.6s ease-out; }
+.flash-down { animation: flash-down 0.6s ease-out; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .flash-up, .flash-down, .pulse-dot { animation: none; } }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #2a3140 transparent; }
